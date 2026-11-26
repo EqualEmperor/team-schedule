@@ -40,7 +40,7 @@
             <div class="p-3 border-r border-[#30363d] flex items-center justify-center">Event</div>
             <div class="p-3 border-r border-[#30363d] flex items-center justify-center text-gray-300">Migl</div>
             <div class="p-3 border-r border-[#30363d] flex items-center justify-center text-gray-300">Kayuu</div>
-            <div class="p-3 border-r border-[#30363d] flex items-center justify-center text-gray-300">?</div>
+            <div class="p-3 border-r border-[#30363d] flex items-center justify-center text-gray-300">Zorn</div>
             <div class="p-3 border-r border-[#30363d] flex items-center justify-center text-gray-300">Mibz</div>
             <div class="p-3 flex items-center justify-center text-gray-300">Silva</div>
         </div>
@@ -91,7 +91,7 @@
         const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
         // Updated Active Roster
-        const members = ['Migl', 'Kayuu', '?', 'Mibz', 'Silva'];
+        const members = ['Migl', 'Kayuu', 'Zorn', 'Mibz', 'Silva'];
 
         // Dynamically generate weeks starting from today through 4 weeks (~1 month)
         function generateOneMonthSchedule() {
@@ -216,7 +216,7 @@
 
                     members.forEach(member => {
                         const cellKey = `${dayObj.text}-${member}`;
-                        const status = cloudDataCache[cellKey] || '-';
+                        const status = cloudDataCache[cellKey] === undefined ? '-' : (cloudDataCache[cellKey] || '-');
                         let classStyle = 'status-none';
 
                         if (status === 'Available') classStyle = 'status-available';
